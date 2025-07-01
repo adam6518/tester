@@ -26,8 +26,10 @@ const DataProject = () => {
   const [isOpenDetail, setIsOpenDetail] = useState(false);
   const [isAddFormVisible, setIsAddFormVisible] = useState(false);
   const [dataForOrder, setDataForOrder] = useState(null);
+  const [searchPerformed, setSearchPerformed] = useState(false);
 
   const API_BASE_URL = process.env.REACT_APP_API_URL;
+  const LOCAL_BASE_URL = process.env.REACT_APP_LOCAL_URL;
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
@@ -45,7 +47,8 @@ const DataProject = () => {
   const getAllDataProject = async () => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/api/project/get-project`
+        // `${API_BASE_URL}/api/project/get-project`
+        `${LOCAL_BASE_URL}/api/project/get-project`
       );
       if (response.data.data && response.data.data.length > 0) {
         setAllDataProject(response.data.data);
@@ -60,7 +63,8 @@ const DataProject = () => {
   const deleteDataProject = async (projectId) => {
     try {
       const request = await axios.delete(
-        `${API_BASE_URL}/api/project/delete-project/${projectId}`
+        // `${API_BASE_URL}/api/project/delete-project/${projectId}`
+        `${LOCAL_BASE_URL}/api/project/delete-project/${projectId}`
       );
       toast.success("Delete Data Project Berhasil !");
       setAllDataProject((prevData) =>
@@ -77,14 +81,24 @@ const DataProject = () => {
   const searchDataProject = async (query) => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/api/project/search-project`,
+        // `${API_BASE_URL}/api/project/search-project`,
+        `${LOCAL_BASE_URL}/api/project/search-project`,
         {
           params: {
             namaProject: query,
           },
         }
       );
-      setFilteredProject(response.data.data);
+      console.log(response.data.data.length);
+
+      if (response.data.data.length > 0) {
+        // setSearchPerformed(true)
+        setFilteredProject(response.data.data);
+      } else {
+        // setSearchPerformed(false)
+        setFilteredProject([]);
+      }
+      setSearchPerformed(true);
     } catch (error) {
       console.log(error);
     }
@@ -113,7 +127,8 @@ const DataProject = () => {
     }
     try {
       const response = await axios.post(
-        `${API_BASE_URL}/api/project/add-project`,
+        // `${API_BASE_URL}/api/project/add-project`,
+        `${LOCAL_BASE_URL}/api/project/add-project`,
         formValues
       );
       console.log(response, "res");
@@ -172,7 +187,8 @@ const DataProject = () => {
     }
     try {
       const response = await axios.put(
-        `${API_BASE_URL}/api/project/update-project`,
+        // `${API_BASE_URL}/api/project/update-project`,
+        `${LOCAL_BASE_URL}/api/project/update-project`,
         editingProject
       );
       if (response.data.success) {
@@ -243,7 +259,8 @@ const DataProject = () => {
         })
       );
       const response = await axios.post(
-        `${API_BASE_URL}/api/finansial/add-finansial`,
+        // `${API_BASE_URL}/api/finansial/add-finansial`,
+        `${LOCAL_BASE_URL}/api/finansial/add-finansial`,
         finansial
       );
       if (response.data.success) {
@@ -266,8 +283,7 @@ const DataProject = () => {
     setIsAddFormVisible(false);
   };
 
-  const dataToDisplay =
-    filteredProject.length > 0 ? filteredProject : allDataProject;
+  const dataToDisplay = searchPerformed ? filteredProject : allDataProject;
 
   const totalPages = Math.ceil(dataToDisplay.length / itemsPerPage);
 
@@ -548,7 +564,13 @@ const DataProject = () => {
               </tr>
             </thead>
             <tbody className="table-group-divider">
-              {currentData.length > 0 ? (
+              {searchPerformed && filteredProject.length === 0 ? (
+                <tr>
+                  <td colSpan="7" className="text-center">
+                    Data tidak ditemukan
+                  </td>
+                </tr>
+              ) : currentData.length > 0 ? (
                 currentData.map((project, index) => (
                   <tr key={project.iddata_project || index}>
                     <th className="text-center" scope="row">

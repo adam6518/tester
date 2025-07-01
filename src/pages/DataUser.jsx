@@ -25,6 +25,7 @@ const DataUser = () => {
   const itemsPerPage = 10;
 
   const API_BASE_URL = process.env.REACT_APP_API_URL;
+  const LOCAL_BASE_URL = process.env.REACT_APP_LOCAL_URL;
 
   useEffect(() => {
     getAllDataUser();
@@ -38,7 +39,8 @@ const DataUser = () => {
   const getAllDataUser = async () => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/api/user/get-user`
+        // `${API_BASE_URL}/api/user/get-user`
+        `${LOCAL_BASE_URL}/api/user/get-user`
       );
       console.log(response);
       if (response.data.data && response.data.data.length > 0) {
@@ -54,7 +56,8 @@ const DataUser = () => {
   const deleteUser = async (userId) => {
     try {
       const request = await axios.delete(
-        `${API_BASE_URL}/api/user/delete-user/${userId}`
+        // `${API_BASE_URL}/api/user/delete-user/${userId}`
+        `${LOCAL_BASE_URL}/api/user/delete-user/${userId}`
       );
       console.log(userId);
       toast.success("Delete Data User Berhasil !");
@@ -72,7 +75,8 @@ const DataUser = () => {
   const searchDataUser = async (query) => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/api/user/search-user`,
+        // `${API_BASE_URL}/api/user/search-user`
+        `${LOCAL_BASE_URL}/api/user/search-user`,
         {
           params: {
             nama: query,
@@ -110,7 +114,8 @@ const DataUser = () => {
     }
     try {
       const response = await axios.put(
-        `${API_BASE_URL}/api/user/update-user`,
+        // `${API_BASE_URL}/api/user/update-user`,
+        `${LOCAL_BASE_URL}/api/user/update-user`,
         editingUser
       );
       if (response.data.success) {
@@ -153,7 +158,15 @@ const DataUser = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    // console.log(formValues);
+    if (
+      !formValues.nama ||
+      !formValues.username ||
+      !formValues.password ||
+      !formValues.role
+    ) {
+      toast.error("Semua field harus diisi");
+      return;
+    }
     const usernameExist = allDataUser.some(
       (user) => user.username === formValues.username
     );
@@ -163,7 +176,8 @@ const DataUser = () => {
     }
     try {
       const response = await axios.post(
-        `${API_BASE_URL}/api/auth/register-user`,
+        // `${API_BASE_URL}/api/auth/register-user`,
+        `${LOCAL_BASE_URL}/api/auth/register-user`,
         formValues
       );
       console.log(response, "res");
@@ -175,12 +189,10 @@ const DataUser = () => {
         toast.error(response.data.message || "Gagal Mendaftarkan User!");
       }
     } catch (error) {
-      console.log("Terdapat eror saat registrasi : ", error);
-      toast.error(
-        error.response.data.error.message ||
-          error.response.data.message ||
-          "Coba lagi"
-      );
+      const message =
+        error.response?.data?.message || "Terjadi kesalahan. Coba lagi.";
+      toast.error(message);
+      console.log("Terdapat eror saat registrasi:", error.response || error);
     }
   };
 

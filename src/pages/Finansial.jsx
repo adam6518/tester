@@ -16,6 +16,7 @@ const Finansial = () => {
   const itemsPerPage = 10;
 
   const API_BASE_URL = process.env.REACT_APP_API_URL;
+  const LOCAL_BASE_URL = process.env.REACT_APP_LOCAL_URL;
 
   useEffect(() => {
     getAllDataFinansial();
@@ -30,7 +31,8 @@ const Finansial = () => {
   const getAllDataFinansial = async () => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/api/finansial/get-finansial`
+        // `${API_BASE_URL}/api/finansial/get-finansial`
+        `${LOCAL_BASE_URL}/api/finansial/get-finansial`
       );
       if (response.data.data && response.data.data.length > 0) {
         setAllFinansial(response.data.data);
@@ -45,7 +47,8 @@ const Finansial = () => {
   const searchFinansial = async (query) => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/api/finansial/search-finansial`,
+        // `${API_BASE_URL}/api/finansial/search-finansial`,
+        `${LOCAL_BASE_URL}/api/finansial/search-finansial`,
         {
           params: {
             item: query,
@@ -71,7 +74,8 @@ const Finansial = () => {
   const sortPendapatan = async (order) => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/api/finansial/sort-finansial?order=${order}`
+        // `${API_BASE_URL}/api/finansial/sort-finansial?order=${order}`
+        `${LOCAL_BASE_URL}/api/finansial/sort-finansial?order=${order}`
       );
       if (response.data.data) {
         setFilteredFinansial(response.data.data);
@@ -119,7 +123,7 @@ const Finansial = () => {
           >
             <option value="">Urutkan Nilai Project</option>
             <option value="DESC">Terbesar</option>
-            <option value="ASC">Terendah</option>
+            <option value="ASC">Terkecil</option>
           </select>
         </div>
 

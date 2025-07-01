@@ -16,6 +16,7 @@ const Riwayat = () => {
   const itemsPerPage = 10;
 
   const API_BASE_URL = process.env.REACT_APP_API_URL;
+  const LOCAL_BASE_URL = process.env.REACT_APP_LOCAL_URL;
 
   useEffect(() => {
     getAllDataRiwayat();
@@ -29,7 +30,8 @@ const Riwayat = () => {
   const getAllDataRiwayat = async () => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/api/riwayat/get-riwayat`
+        // `${API_BASE_URL}/api/riwayat/get-riwayat`
+        `${LOCAL_BASE_URL}/api/riwayat/get-riwayat`
       );
       if (response.data.data && response.data.data.length > 0) {
         setAllDataRiwayat(response.data.data);
@@ -44,7 +46,8 @@ const Riwayat = () => {
   const searchRiwayat = async (query) => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/api/riwayat/search-riwayat`,
+        // `${API_BASE_URL}/api/riwayat/search-riwayat`,
+        `${LOCAL_BASE_URL}/api/riwayat/search-riwayat`,
         {
           params: {
             item: query,
@@ -64,7 +67,8 @@ const Riwayat = () => {
   const sortDate = async (order) => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/api/riwayat/sort-riwayat?order=${order}`
+        // `${API_BASE_URL}/api/riwayat/sort-riwayat?order=${order}`
+        `${LOCAL_BASE_URL}/api/riwayat/sort-riwayat?order=${order}`
       );
       if (response.data.data) {
         setFilteredRiwayat(response.data.data);
@@ -132,11 +136,17 @@ const Riwayat = () => {
               {currentData.length > 0 ? (
                 currentData.map((riwayat, index) => (
                   <tr key={riwayat.idriwayat || index}>
-                    <th className="text-center">{(currentPage - 1) * itemsPerPage + index + 1}</th>
+                    <th className="text-center">
+                      {(currentPage - 1) * itemsPerPage + index + 1}
+                    </th>
                     <td className="text-break">{riwayat.item_ordered}</td>
                     <td className="text-break">{riwayat.lokasi_penanaman}</td>
-                    <td className="text-center text-break">{riwayat.qty_ordered}</td>
-                    <td className="text-center text-break">{formatDateDMY(riwayat.tanggal_order)}</td>
+                    <td className="text-center text-break">
+                      {riwayat.qty_ordered}
+                    </td>
+                    <td className="text-center text-break">
+                      {formatDateDMY(riwayat.tanggal_order)}
+                    </td>
                   </tr>
                 ))
               ) : (
@@ -154,7 +164,9 @@ const Riwayat = () => {
         {totalPages > 1 && (
           <nav>
             <ul className="pagination justify-content-center">
-              <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
+              <li
+                className={`page-item ${currentPage === 1 ? "disabled" : ""}`}
+              >
                 <button
                   className="page-link"
                   onClick={() => handlePageChange(currentPage - 1)}

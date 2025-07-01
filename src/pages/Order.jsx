@@ -34,6 +34,7 @@ const Order = () => {
   const itemsPerPage = 10;
 
   const API_BASE_URL = process.env.REACT_APP_API_URL;
+  const LOCAL_BASE_URL = process.env.REACT_APP_LOCAL_URL;
 
   useEffect(() => {
     console.log("Location state:", location.state);
@@ -74,7 +75,10 @@ const Order = () => {
 
   const getAllDataOrder = async () => {
     try {
-      const response = await axios.get(`${API_BASE_URL}/api/order/get-order`);
+      const response = await axios.get(
+        // `${API_BASE_URL}/api/order/get-order`
+        `${LOCAL_BASE_URL}/api/order/get-order`
+      );
       if (response.data.data && response.data.data.length > 0) {
         setAllDataOrder(response.data.data);
       } else {
@@ -96,7 +100,8 @@ const Order = () => {
   const searchDataOrder = async (query) => {
     try {
       const response = await axios.get(
-        `${API_BASE_URL}/api/order/search-order`,
+        // `${API_BASE_URL}/api/order/search-order`,
+        `${LOCAL_BASE_URL}/api/order/search-order`,
         {
           params: {
             itemPekerjaan: query,
@@ -112,7 +117,8 @@ const Order = () => {
   const deleteDataOrder = async (orderId) => {
     try {
       const request = await axios.delete(
-        `${API_BASE_URL}/api/order/delete-order/${orderId}`
+        // `${API_BASE_URL}/api/order/delete-order/${orderId}`
+        `${LOCAL_BASE_URL}/api/order/delete-order/${orderId}`
       );
       toast.success("Delete Data Order Berhasil !");
       setAllDataOrder((prevData) =>
@@ -134,7 +140,8 @@ const Order = () => {
     };
     try {
       const response = await axios.post(
-        `${API_BASE_URL}/api/order/add-order`,
+        // `${API_BASE_URL}/api/order/add-order`,
+        `${LOCAL_BASE_URL}/api/order/add-order`,
         formattedOrder
       );
       if (response.data.success) {
@@ -150,7 +157,7 @@ const Order = () => {
         });
         getAllDataOrder();
       } else {
-        toast.error(response.datamessage || "Gagal Menambahkan Order!");
+        toast.error(response.data.message || "Gagal Menambahkan Order!");
       }
     } catch (error) {
       toast.error("Tolong isi semua field nya");
@@ -173,7 +180,8 @@ const Order = () => {
     };
     try {
       const response = await axios.put(
-        `${API_BASE_URL}/api/order/update-order`,
+        // `${API_BASE_URL}/api/order/update-order`,
+        `${LOCAL_BASE_URL}/api/order/update-order`,
         formattedEditOrder
       );
       if (response.data.success) {
@@ -196,7 +204,9 @@ const Order = () => {
         setIsEditFormVisible(false);
         setEditingOrder(null);
       }
-    } catch (error) {}
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const backToDataProject = async () => {
@@ -245,7 +255,8 @@ const Order = () => {
         })
       );
       const response = await axios.post(
-        `${API_BASE_URL}/api/riwayat/add-riwayat`,
+        // `${API_BASE_URL}/api/riwayat/add-riwayat`,
+        `${LOCAL_BASE_URL}/api/riwayat/add-riwayat`,
         riwayatOrder
       );
       if (response.data.success) {
@@ -253,7 +264,7 @@ const Order = () => {
           response.data.message || "Riwayat Berhasil Ditambahkan !"
         );
         const request = await axios.delete(
-          `${API_BASE_URL}/api/order/delete-all-order`
+          `${LOCAL_BASE_URL}/api/order/delete-all-order`
         );
         setAllDataOrder([]);
         setFilteredOrder([]);

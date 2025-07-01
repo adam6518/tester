@@ -12,17 +12,19 @@ const Login = () => {
   const navigate = useNavigate();
 
   const API_BASE_URL = process.env.REACT_APP_API_URL;
+  const LOCAL_BASE_URL = process.env.REACT_APP_LOCAL_URL;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("API_BASE_URL:", API_BASE_URL);
-    console.log("Username:", username);
-    console.log("Password:", password);
     try {
-      const response = await axios.post(`${API_BASE_URL}/api/auth/login-user`, {
-        username: username,
-        password: password,
-      });
+      const response = await axios.post(
+        // `${API_BASE_URL}/api/auth/login-user`,
+        `${LOCAL_BASE_URL}/api/auth/login-user`,
+        {
+          username: username,
+          password: password,
+        }
+      );
       console.log(response.data.data);
       console.log(response.data);
 
